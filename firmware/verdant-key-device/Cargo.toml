@@ -1,0 +1,20 @@
+[package]
+name = "verdant-key-device"
+version = "0.1.0"
+edition = "2021"
+authors = ["Verdant Key Team"]
+description = "ESP32 firmware for Verdant Key authentication prototype"
+license = "MIT"
+
+[dependencies]
+esp-idf-hal = "0.42"
+esp-idf-sys = { version = "0.33", features = ["esp32", "sio"] }
+embedded-hal = "1.0"
+embedded-hal-async = "1.0"
+log = "0.4"
+esp-idf-svc = { version = "0.46", features = ["embedded-svc"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
